@@ -24,6 +24,18 @@ mongoose.connect(process.env.MONGO_URI)
   .catch(err => console.error("❌ MongoDB Error:", err));
 
 // ✅ ROUTES
+app.get("/", (req, res) => {
+  res.json({
+    success: true,
+    message: "Kasi Connect backend is live 🚀",
+    status: "healthy",
+    api: {
+      businesses: "/api/businesses",
+      orders: "/api/orders",
+      drivers: "/api/drivers"
+    }
+  });
+});
 const orderRoutes = require("./routes/orders")(io);
 const driverRoutes = require("./routes/drivers");
 
